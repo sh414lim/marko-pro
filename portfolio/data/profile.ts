@@ -13,9 +13,10 @@ export const profile: Profile = {
   careers: [
     {
       company: '주식회사 레오핏테크',
-      role: '풀스택 개발자',
-      period: '2024.12 ~ 2026.03',
-      duration: '1년 4개월',
+      role: '풀스택·AX 개발자',
+      period: '2024.12 ~ 현재',
+      duration: '재직 중',
+      current: true,
     },
     {
       company: 'LeoSoft (레오소프트)',

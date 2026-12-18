@@ -33,15 +33,24 @@ export default async function ProjectPage({ params }: Params) {
       {project ? (
         <article>
           <header className="case-header">
-            <p className="eyebrow">{project.kind}</p>
+            <p className="eyebrow">{project.company} · {project.kind}</p>
             <h1>{project.name}</h1>
             <p>{project.summary}</p>
           </header>
+          <dl className="case-overview">
+            <div><dt>문제</dt><dd>{project.problem}</dd></div>
+            <div><dt>담당 범위</dt><dd>{project.role}</dd></div>
+            <div><dt>검증 결과</dt><dd>{project.outcome}</dd></div>
+          </dl>
           <CaseVisual project={project} detail />
           <div className="case-copy">
-            <section><h2>해결할 문제와 역할</h2><p>{project.role}</p></section>
             <section>
               <h2>아키텍처와 구현</h2><p>{project.architecture}</p>
+              {project.image && (
+                <ol className="case-flow" aria-label="구성 흐름">
+                  {project.flow.map((step) => <li key={step}>{step}</li>)}
+                </ol>
+              )}
               <ul className="tags" aria-label="사용 기술">{project.tech.map((item) => <li key={item}>{item}</li>)}</ul>
             </section>
             <section>
@@ -50,7 +59,12 @@ export default async function ProjectPage({ params }: Params) {
                 <li key={title}><strong>{title}</strong><p>{description}</p></li>
               ))}</ul>
             </section>
-            {project.link && <a className="button button-primary" href={project.link.href}>{project.link.label} <span aria-hidden="true">↗</span></a>}
+            {project.link && (
+              <section>
+                <h2>시연 및 공개 자료</h2>
+                <a className="button button-primary" href={project.link.href}>{project.link.label} <span aria-hidden="true">↗</span></a>
+              </section>
+            )}
           </div>
         </article>
       ) : previous && (

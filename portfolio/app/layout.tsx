@@ -22,7 +22,7 @@ export default function RootLayout({
             <Link href="/" className="site-brand"><span aria-hidden="true">SH</span>임성환</Link>
             <nav aria-label="메인 메뉴">
               <Link href="/#work">프로젝트</Link>
-              <Link href="/#about">이력서</Link>
+              <Link href="/#about">경력</Link>
               <Link href="/#contact">연락처</Link>
             </nav>
           </div>

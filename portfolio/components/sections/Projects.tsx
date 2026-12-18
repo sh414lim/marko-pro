@@ -16,7 +16,7 @@ const COMPANY_FULL: Record<string, string> = {
 };
 
 const COMPANY_PERIOD: Record<string, string> = {
-  '레오핏테크': '2024.12 ~ 2026.03',
+  '레오핏테크': '2024.12 ~ 현재',
   '레오소프트': '2024.02 ~ 2024.12',
   '마이스허브': '2021.10 ~ 2024.02',
 };

@@ -6,41 +6,49 @@ import { projectsByCompany } from '@/data/projects';
 import { profile } from '@/data/profile';
 
 export default function Home() {
-  const ax = featured[0];
   return (
     <main id="main">
       <section className="site-width hero" id="hero" aria-labelledby="home-heading">
         <div className="hero-copy">
-          <p className="eyebrow">Full-stack / AX engineer</p>
           <h1 id="home-heading">{profile.name}</h1>
-          <h2>기획부터 운영 배포까지 맡는<br className="desktop-break" /> 풀스택·AX 개발자</h2>
-          <p>현장의 요구를 화면·API·데이터 모델로 설계하고, 웹·모바일·서버 구현과 통합 검증까지 연결합니다.</p>
+          <p className="hero-role">{profile.role}</p>
+          <p className="hero-intro">업무 흐름과 데이터 모델을 설계하고, 웹·앱·서버 구현부터 통합 검증과 배포까지 맡습니다.</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#work">주요 프로젝트 <span aria-hidden="true">↓</span></a>
+            <a className="button button-primary" href="#work">대표 프로젝트 <span aria-hidden="true">↓</span></a>
             <a className="button button-outline" href={resumePdf} download>이력서 PDF <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <Link className="hero-feature" href={`/work/${ax.id}`}>
-          <div className="hero-feature-title"><span>{ax.kind}</span><strong>{ax.name}</strong><span aria-hidden="true">↗</span></div>
-          <CaseVisual project={ax} />
-        </Link>
+        <div className="hero-proof">
+          <h2>프로젝트 하이라이트</h2>
+          <ul>
+            {featured.map((project) => (
+              <li key={project.id}>
+                <Link href={`/work/${project.id}`}>
+                  <strong>{project.name}</strong>
+                  <span>{project.outcome}</span>
+                  <span className="arrow" aria-hidden="true">↗</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="site-width section-space" id="work" aria-labelledby="work-heading">
         <header className="section-heading">
-          <div><p className="eyebrow">Selected work</p><h2 id="work-heading">대표 프로젝트</h2></div>
+          <h2 id="work-heading">대표 프로젝트</h2>
         </header>
         <div className="work-grid">
           {featured.map((project) => (
             <article className="work-card" key={project.id}>
               <Link href={`/work/${project.id}`} className="work-card-link">
-                <CaseVisual project={project} />
                 <div className="work-card-text">
                   <p className="eyebrow">{project.kind}</p>
-                  <div className="work-card-title"><h3>{project.name}</h3><span aria-hidden="true">↗</span></div>
-                  <p>{project.subtitle}</p>
-                  <ul className="tags" aria-label="사용 기술">{project.tech.slice(0, 3).map((item) => <li key={item}>{item}</li>)}</ul>
+                  <h3>{project.name}</h3>
+                  <p className="work-description">{project.subtitle}</p>
+                  <span className="work-card-cta">사례 보기 <span aria-hidden="true">↗</span></span>
                 </div>
+                <CaseVisual project={project} />
               </Link>
             </article>
           ))}
