@@ -1,46 +1,11 @@
 import type { Metadata } from 'next';
-import { Bebas_Neue, DM_Sans, Noto_Sans_KR, JetBrains_Mono } from 'next/font/google';
+import Link from 'next/link';
 import './globals.css';
-import Navbar from '@/components/layout/Navbar';
-
-const bebasNeue = Bebas_Neue({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-bebas',
-  display: 'swap',
-});
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-dm-sans',
-  display: 'swap',
-});
-
-const notoSansKr = Noto_Sans_KR({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-noto-sans-kr',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-jetbrains',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
-  title: '임성환 — 풀스택 개발자 포트폴리오',
-  description:
-    '기획부터 배포까지 전 과정을 책임지는 풀스택 개발자 임성환의 포트폴리오입니다. React, Next.js, Flutter, Node.js 기반의 다양한 실서비스 개발 경험을 담았습니다.',
-  keywords: ['풀스택 개발자', 'React', 'Next.js', 'Flutter', 'TypeScript', '포트폴리오'],
-  openGraph: {
-    title: '임성환 — 풀스택 개발자 포트폴리오',
-    description: '기획부터 배포까지 전 과정을 책임지는 풀스택 개발자',
-    type: 'website',
-  },
+  title: { default: '임성환 | 풀스택·AX 개발자', template: '%s | 임성환' },
+  description: '제품 기획·설계부터 웹·모바일·서버 구현, 통합 검증, 운영 배포까지 맡는 풀스택·AX 개발자 임성환의 포트폴리오와 이력서.',
+  openGraph: { type: 'website', locale: 'ko_KR' },
 };
 
 export default function RootLayout({
@@ -49,12 +14,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="ko"
-      className={`${bebasNeue.variable} ${dmSans.variable} ${notoSansKr.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="antialiased font-sans">
-        <Navbar />
+    <html lang="ko">
+      <body>
+        <a className="skip-link" href="#main">본문으로 건너뛰기</a>
+        <header className="site-header">
+          <div className="site-width nav-row">
+            <Link href="/" className="site-brand"><span aria-hidden="true">SH</span>임성환</Link>
+            <nav aria-label="메인 메뉴">
+              <Link href="/#work">프로젝트</Link>
+              <Link href="/#about">이력서</Link>
+              <Link href="/#contact">연락처</Link>
+            </nav>
+          </div>
+        </header>
         {children}
       </body>
     </html>

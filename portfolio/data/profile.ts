@@ -3,20 +3,19 @@ import type { Profile } from '@/types';
 export const profile: Profile = {
   name: '임성환',
   nameEn: 'Lim Sunghwan',
-  role: '풀스택 개발자',
+  role: '풀스택·AX 개발자',
   age: 30,
   location: '서울시 강동구 천호동',
   email: 'sh414lim@gmail.com',
   phone: '010-9915-4724',
   intro:
-    '기획, 개발, 배포 전 과정을 직접 책임지며, 단순 기능 구현에 그치지 않고 설계 단계부터 적극적으로 참여하는 엔지니어를 지향합니다. 도메인에 대한 깊은 이해와 유저 관점에서의 사고를 바탕으로, 사용자가 실제로 필요로 하는 기능과 편리한 경험을 설계하는 데 가치를 두고 있습니다.',
+    '현장 업무를 제품 요구사항으로 정리하고 화면·API·데이터 모델을 설계합니다. 웹·모바일·서버 구현부터 통합 검증, 운영 배포까지 맡습니다. 운영 기능은 기존 권한과 정책을 유지하며 개선하고, AI 기능은 실제 응답과 앱 재실행 후 상태 복원까지 확인합니다.',
   careers: [
     {
       company: '주식회사 레오핏테크',
       role: '풀스택 개발자',
       period: '2024.12 ~ 2026.03',
       duration: '1년 4개월',
-      current: true,
     },
     {
       company: 'LeoSoft (레오소프트)',
