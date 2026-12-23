@@ -13,7 +13,7 @@ export default function Home() {
         <div className="hero-copy">
           <p className="hero-identity">{profile.name}<span>FULL-STACK & APPLIED AI ENGINEER</span></p>
           <h1 id="home-heading">현장의 문제를,<br /><span>작동하는 제품으로.</span></h1>
-          <p className="hero-intro">운영 업무를 이해하고 웹·모바일·AI 기능으로 구현합니다.<br className="desktop-break" /> 화면과 API, 데이터에서 검증·배포까지 연결합니다.</p>
+          <p className="hero-intro">웹·모바일부터 GPT SDK·AX 서버·통신까지 직접 개발합니다.<br className="desktop-break" /> 서버 구축·실행과 데이터 저장, 검증·배포까지 연결합니다.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#work">프로젝트 살펴보기 <span aria-hidden="true">↘</span></a>
             <a className="button button-outline" href={resumePdf} download>이력서 PDF <span aria-hidden="true">↓</span></a>
@@ -23,10 +23,10 @@ export default function Home() {
         <aside className="hero-proof" aria-labelledby="proof-heading">
           <div className="proof-heading"><p className="eyebrow">FROM BUILD TO PROOF</p><span>01 — 03</span></div>
           <h2 id="proof-heading">구현한 뒤,<br />동작으로 확인합니다.</h2>
-          <Link className="proof-item" href="/work/timefit-ax"><span className="proof-number">01</span><div><strong>모델 응답부터 대화 복원까지</strong><p>TimeFit AX · Flutter + Python</p></div><span aria-hidden="true">↗</span></Link>
+          <Link className="proof-item" href="/work/timefit-ax"><span className="proof-number">01</span><div><strong>앱·GPT SDK·서버 구축·통신 개발</strong><p>TimeFit AX · Flutter · Python · Docker</p></div><span aria-hidden="true">↗</span></Link>
           <Link className="proof-item" href="/work/timefit-web"><span className="proof-number">02</span><div><strong>현장에서 시작한 매장 운영 SaaS</strong><p>TimeFit · 기획·설계·전체 기능 개발</p></div><span aria-hidden="true">↗</span></Link>
           <Link className="proof-item" href="/work/devgym"><span className="proof-number">03</span><div><strong>현장에서 사용하는 웹과 앱</strong><p>DevGym Manager · Google Play 공개</p></div><span aria-hidden="true">↗</span></Link>
-          <p className="proof-footer">제품 기획 / 웹·모바일 / AI 연동 / 운영 개선</p>
+          <p className="proof-footer">제품 기획 / 앱·서버 / GPT SDK / 서버 구축·배포</p>
         </aside>
       </section>
 
@@ -57,7 +57,7 @@ export default function Home() {
         <div><p className="eyebrow">HOW I WORK</p><h2 id="approach-heading">업무 흐름에서<br />제품의 구조를 찾습니다.</h2></div>
         <ol>
           <li><span>01 / DEFINE</span><h3>현장의 업무를 이해하고</h3><p>사용자 역할과 운영 정책을 화면·API·데이터 요구사항으로 구체화합니다.</p></li>
-          <li><span>02 / CONNECT</span><h3>사용하는 기술을 연결하고</h3><p>웹·모바일·서버와 모델·외부 API를 하나의 제품 흐름으로 구현합니다.</p></li>
+          <li><span>02 / CONNECT</span><h3>앱과 서버를 직접 구현하고</h3><p>GPT SDK·통신·저장을 연결하고 자체 서버 구축과 실행 환경까지 구성합니다.</p></li>
           <li><span>03 / VERIFY</span><h3>실제 동작을 확인합니다</h3><p>요청·응답, 저장·복원과 회귀 테스트를 확인하고 검증한 범위로 설명합니다.</p></li>
         </ol>
       </section>

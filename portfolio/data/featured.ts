@@ -19,6 +19,12 @@ export interface ProjectCase {
   code?: { href: string; label: string };
   lifecycle?: { title: string; description: string }[];
   modules?: { name: string; description: string; items: string[] }[];
+  engineering?: {
+    title: string;
+    intro: string;
+    areas: { name: string; description: string; items: string[] }[];
+    code: { href: string; label: string };
+  };
   image?: { src: string; width: number; height: number; alt: string; caption: string };
   link?: { href: string; label: string };
 }
@@ -28,26 +34,42 @@ const caseDetails: ProjectCase[] = [
     id: 'timefit-ax',
     name: 'TimeFit AX',
     company: '레오핏테크',
-    subtitle: '근태 운영 업무를 모바일 채팅으로',
-    kind: '로컬·스테이징 검증',
+    subtitle: '앱·GPT SDK·AX 서버 구축과 통신을 직접 개발',
+    kind: 'AX 풀스택·서버 구축',
     category: 'AI·자동화',
-    summary: '근태 운영 업무를 대화로 요청할 수 있는 모바일 앱을 설계하고, 모델 응답부터 앱 재실행 후 상태 복원까지 검증했습니다.',
-    problem: '근태 담당자가 모바일에서 운영 업무를 대화로 요청하고, 앱을 다시 열었을 때도 이전 흐름을 이어갈 수 있어야 했습니다.',
-    role: '대화형 업무 흐름과 앱·서버 구조를 설계하고, Flutter 앱 개발과 Python AX 서버 연동 및 통합 검증을 맡았습니다.',
-    outcome: '실제 모델 응답 · 재실행 후 대화 복원',
-    flow: ['Flutter 앱', 'Python AX 서버', 'Codex SDK · GPT'],
-    architecture: '앱은 서버를 통해 모델에 요청을 전달하고 결과를 대화 화면에 표시합니다. 기존 웹과 AX 앱·서버의 코드 및 배포 흐름을 분리해 각각 검증할 수 있도록 설계했습니다.',
-    tech: ['Flutter', 'Dart', 'Python', 'Codex SDK', 'GPT'],
+    summary: '대화형 업무 기획부터 Flutter 앱, Python AX 서버, GPT·Codex SDK 연동, 자체 서버 구축·실행과 앱↔서버↔모델 통신까지 직접 개발했습니다. 요청·응답 추적과 대화 저장·복원을 연결하고 실제 모델 응답을 검증했습니다.',
+    problem: '모바일의 업무 요청을 서버가 받아 모델에 전달하고, 응답을 다시 앱에 표시해야 했습니다. 앱의 전송 상태, 서버 실행 환경, 모델 세션과 대화 이력을 함께 다뤄야 하나의 제품 흐름을 완성할 수 있었습니다.',
+    role: 'AX 풀스택 개발자로서 Flutter 앱·Python 서버 개발, GPT SDK와 Codex SDK 어댑터, HTTP·WebSocket 통신, 자체 서버 구축·직접 기동, 컨테이너·배포 환경 구성과 통합 검증을 담당했습니다.',
+    outcome: '앱·SDK·서버 구축·통신 개발 / 실제 응답·대화 복원 검증',
+    flow: ['Flutter 앱 · 전송 대기열', 'Python AX 서버 · HTTP/WS', 'GPT · Codex SDK · 모델 응답', '서버 응답 → 앱 표시·저장·복원'],
+    architecture: 'Flutter의 입력·전송 대기열을 Python·FastAPI/Uvicorn 서버의 HTTP·WebSocket 계약에 연결했습니다. 서버의 컨트롤러·서비스·저장소·모델 제공자 계층을 나누고, OpenAI Python SDK와 Node.js Codex SDK 어댑터를 각각 구현했습니다. 요청 ID·대화 문맥을 전달하고 완료 응답을 앱으로 반환하며, 로컬 저장·재조회로 대화를 복원하도록 구성했습니다. Docker/Compose 기반 자체 서버를 직접 구축·실행하고 상태 확인·주소 관리·배포 도구를 개발했습니다.',
+    tech: ['Flutter', 'Python·FastAPI', 'GPT·Codex SDK', 'Dart', 'Uvicorn', 'Node.js', 'HTTP·WebSocket', 'SSE', 'SQLite·Drift', 'Docker·Compose', 'GitHub Actions'],
+    engineering: {
+      title: '앱부터 SDK·서버 구축·통신까지 직접 개발.',
+      intro: '서버를 직접 구축하고 실행했으며, 모바일 요청이 서버와 모델을 거쳐 답변으로 돌아오는 전체 흐름을 개발했습니다. 화면·서버 코드·실행 환경·통신·저장을 함께 담당한 AX 풀스택 사례입니다.',
+      areas: [
+        { name: 'AX 기획·시스템 설계', description: '대화형 업무를 앱·서버·모델의 책임으로 구체화.', items: ['사용자 입력·전송·처리·완료 흐름', '컨트롤러·서비스·저장소·제공자 계층 분리', '기존 운영 웹과 앱·서버 저장소 및 배포 경계 분리'] },
+        { name: 'Flutter 모바일 앱', description: '요청을 보내고 결과를 이어 보는 사용자 경험 구현.', items: ['채팅방·메시지·입력·전송 상태 화면', '로컬 전송 대기열과 서버 응답 표시', '앱 종료·재실행 후 대화 이력 복원'] },
+        { name: 'Python AX 서버 개발', description: '모바일 요청 수신부터 모델 응답 반환까지 직접 구현.', items: ['FastAPI·Uvicorn 서버와 HTTP·WebSocket 경로', '입력 검증·요청 ID·대화 문맥 처리', '상태 확인·오류 분류·처리 결과 반환'] },
+        { name: 'GPT·Codex SDK 연동', description: '서버의 모델 호출을 SDK 어댑터로 구성.', items: ['OpenAI Python SDK 요청·응답 및 SSE 처리', 'Node.js @openai/codex-sdk 실행 어댑터', '모델 세션·문맥·최종 완료·실패 상태 구분'] },
+        { name: '앱↔서버↔모델 통신', description: '각 계층의 요청과 응답을 연결하고 흐름을 추적.', items: ['HTTP 왕복과 WebSocket 메시지 계약', '요청 ID로 대기열·서버 수신·앱 응답 대조', '타임아웃·취소·연결 상태와 중복 요청 경계'] },
+        { name: '대화 저장·재조회·복원', description: '화면 상태와 모델 호출 상태를 구분해 관리.', items: ['SQLite 기반 서버 저장소·앱 로컬 이력', '전송 대기·완료·결과 불명 상태 구분', '복원 시 추가 모델 호출 없이 이전 대화 표시'] },
+        { name: '자체 서버 구축·실행', description: '서버 코드를 실제 실행 환경에 올리는 작업까지 담당.', items: ['Docker·Compose·ARM64 실행 환경 구성', '이미지 빌드·직접 기동·상태 및 버전 확인', '컨테이너 재시작·설정·로그·프로세스 점검'] },
+        { name: '배포 환경·통합 검증', description: '변경 코드와 실행 중인 서버를 확인할 수 있게 구성.', items: ['CI·컨테이너 검증과 배포·복구 도구 개발', 'HTTPS/WSS 연결·서비스 주소 등록·조회 구조', '실제 모델 응답·재실행 후 대화 복원 대조'] },
+      ],
+      code: { href: 'https://github.com/sh414lim/timefit-ax-server', label: 'AX 서버 소스 보기' },
+    },
     checks: [
       { title: '실제 모델 응답 1건', description: '2026.12.17 검증 기록 기준, iPhone 16 Pro 시뮬레이터에서 앱·서버의 요청·응답 ID와 본문을 대조했습니다.' },
       { title: '앱 재실행 후 대화 복원', description: '추가 모델 호출 없이 이전 대화가 복원되는 것을 확인했습니다.' },
+      { title: '자체 서버 직접 구축·기동', description: 'Docker/Compose 기반 서버 환경을 구성하고 서버를 직접 실행했습니다. HTTP 상태·버전, 로컬 WebSocket 응답과 컨테이너 재시작 후 응답을 점검했습니다.' },
     ],
     decisions: [
-      { title: '앱·서버·모델의 책임 분리', description: '앱은 입력·전송 상태·대화 표시를, Python 서버는 모델 호출과 응답 반환을 맡도록 설계했습니다.' },
+      { title: '앱·서버·모델의 책임 분리', description: '앱은 입력·전송 상태·대화 표시를, 직접 개발한 Python 서버는 입력 검증·모델 호출·응답 반환을 맡도록 설계했습니다.' },
       { title: '요청 ID를 통한 실제 왕복 추적', description: '전송 대기열·서버 수신·앱의 응답을 같은 요청 ID로 대조해 답변이 화면까지 도달했는지 확인했습니다.' },
       { title: '대화 복원과 모델 세션 분리', description: '저장된 대화의 복원과 모델 로그인·스레드 재개를 별도로 다뤄, 앱 재실행 때 모델을 다시 호출하지 않도록 확인했습니다.' },
     ],
-    scope: '로컬·스테이징 통합 검증 사례입니다. 현재 기본 staging은 로컬 채팅 검증용 구성이며, 고객 환경의 서버 운영 배포나 앱스토어 출시를 의미하지 않습니다.',
+    scope: '자체 서버 구축·실행, SDK·통신·저장·배포 도구 개발과 로컬·스테이징 통합 검증 사례입니다. 실제 모델 응답과 대화 복원은 해당 검증 환경 기준이며, 외부 고객 대상 상시 운영·운영 DB 연동·스토어 출시는 별도 단계입니다.',
     code: { href: 'https://github.com/sh414lim/timefit-ax_agent', label: 'Flutter 소스 보기' },
     image: { src: '/work/timefit-ax-staging.png', width: 890, height: 1808, alt: 'TimeFit AX 스테이징 앱의 홈과 추천 업무', caption: '2026.12.17 스테이징 홈 · 통합 검증 환경' },
   },
@@ -169,9 +191,9 @@ interface Employment {
 export const experience: Employment[] = [
   {
     company: '레오핏테크', role: '풀스택·AX 개발자', start: '2024-12',
-    focus: '근태·체육관 운영 SaaS의 웹과 앱, 대화형 AX 기능을 설계하고 개발합니다.',
+    focus: '운영 SaaS의 웹·앱과 Python AX 서버, GPT SDK 연동·통신·자체 서버 구축까지 담당합니다.',
     work: [
-      { name: 'TimeFit AX', projectId: 'timefit-ax', description: 'Flutter 앱과 Python AX 서버 연동을 개발하고 실제 모델 응답과 앱 재실행 후 대화 복원을 검증했습니다.' },
+      { name: 'TimeFit AX', projectId: 'timefit-ax', description: 'Flutter 앱·Python 서버·GPT/Codex SDK·HTTP/WS 통신을 개발하고, 자체 서버 구축·기동과 컨테이너·배포 환경 구성을 담당했습니다.' },
       { name: 'TimeFit SaaS', projectId: 'timefit-web', description: '현장 답사·기획·설계부터 근태·급여·매출·지출·원가·재고 기능 구현, 검증·배포·운영 개선을 담당했습니다.' },
       { name: 'DevGym Manager', projectId: 'devgym', description: '관리자 웹과 Flutter 앱의 회원·출석 기능을 개발하고 인증·알림을 연동했습니다.' },
       { name: 'Bro · PlayPlanet', projectId: 'playplanet', description: '체육관 탐색·상담과 상점 앱의 PASS 인증·QR/NFC 결제·WebView 연동을 개발했습니다.' },
@@ -200,9 +222,9 @@ export const experience: Employment[] = [
 export const skillGroups = [
   { label: '웹', items: 'React · Next.js · TypeScript · Vue · Redux', projectId: 'timefit-web', evidence: '운영 SaaS·관리자 웹·기존 서비스 개선' },
   { label: '모바일', items: 'Flutter · Dart · Bloc · Provider · WebView', projectId: 'playplanet', evidence: '관리자 앱·인증·결제·웹 연동' },
-  { label: '서버·데이터', items: 'Python · FastAPI · Node.js · Supabase/PostgreSQL · SQLite · MySQL · Spring Boot · MyBatis', projectId: 'hankki', evidence: '모델 서버·API·저장·권한 경로' },
-  { label: 'AI·외부 연동', items: 'GPT · Codex SDK · AX 영수증 추출 · Vision OCR · TTS', projectId: 'aboutkorea', evidence: '대화·번역·음성·영수증 구조화·원가' },
-  { label: '배포·검증', items: 'Git · CI · Vercel · Docker · 회귀 테스트', projectId: 'timefit-web', evidence: '운영 수정·앱/서버 통합 검증' },
+  { label: '서버·데이터', items: 'Python · FastAPI · Uvicorn · Node.js · HTTP/WebSocket · Supabase/PostgreSQL · SQLite · MySQL · Spring Boot · MyBatis', projectId: 'timefit-ax', evidence: 'AX 서버 직접 개발·구축·실행·앱 통신·대화 저장' },
+  { label: 'AI·외부 연동', items: 'OpenAI Python SDK · Codex SDK · SSE · AX 영수증 추출 · Vision OCR · TTS', projectId: 'timefit-ax', evidence: 'GPT 모델 호출·세션·응답 처리 / OCR·영수증 구조화' },
+  { label: '배포·검증', items: 'Git · GitHub Actions · Vercel · Docker/Compose · 회귀 테스트', projectId: 'timefit-ax', evidence: '자체 서버 기동·배포 도구·앱/SDK/서버 통합 검증' },
 ];
 
 export const education = { school: '메이필드 호텔 전문학교', major: '서양조리학과 · 중퇴', period: '2016.03 – 2017.03' };

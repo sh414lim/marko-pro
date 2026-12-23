@@ -95,7 +95,7 @@ for job in data['experience']:
         y = text(p, '· ' + work['name'] + ' - ' + work['description'], M + 3, y + 4, CW - 3, 8.7, SLATE, 13.5)
     y += 3
 y = label(p, 'TECHNOLOGY', M, y + 14)
-y = text(p, 'React · Next.js · TypeScript · Flutter · Dart · Python · Node.js\nSupabase/PostgreSQL · MySQL · Spring Boot · MyBatis · GPT/Codex SDK · Git · CI · Vercel', M, y + 5, size=8.5, color=SLATE, leading=14)
+y = text(p, 'React · Next.js · Flutter · Python/FastAPI · Node.js · GPT/Codex SDK\nHTTP/WebSocket · SQLite · Supabase/PostgreSQL · Spring/MyBatis · Docker/Compose · CI · Vercel', M, y + 5, size=8.5, color=SLATE, leading=14)
 y = label(p, 'EDUCATION', M, y + 12)
 education = data['education']
 y = text(p, education['school'] + '  /  ' + education['major'] + '  /  ' + education['period'], M, y + 5, size=8.5, color=SLATE)
@@ -117,13 +117,13 @@ for i, project in enumerate(data['featured'], 1):
     y = text(p, project['problem'] + '\n' + project['role'], M, y + 6, left_width, 9.2, SLATE, 15.3)
     y = label(p, '설계와 구현', M, y + 18)
     y = text(p, project['architecture'], M, y + 6, left_width, 9.2, SLATE, 15.3)
-    for decision in ([] if project.get('modules') else project.get('decisions', [])[:2]):
+    for decision in ([] if project.get('modules') or project.get('engineering') else project.get('decisions', [])[:2]):
         y = text(p, decision['title'], M, y + 12, left_width, 9, BLUE, 14)
         y = text(p, decision['description'], M, y + 4, left_width, 8.7, SLATE, 14.5)
     visual_end = top
     if project.get('image'):
         image = project['image']
-        image_height = min(265, right_width * image['height'] / image['width'])
+        image_height = min(210 if project.get('engineering') else 265, right_width * image['height'] / image['width'])
         p.insert_image(fitz.Rect(right_x, top, right_x + right_width, top + image_height), filename=str(root / 'public' / image['src'].lstrip('/')), keep_proportion=True)
         visual_end = text(p, image['caption'], right_x, top + image_height + 9, right_width, 7, SLATE, 11.5)
     else:
@@ -136,7 +136,7 @@ for i, project in enumerate(data['featured'], 1):
     visual_end = text(p, '\n'.join(project['tech']), right_x, visual_end + 6, right_width, 7.5, SLATE, 13)
     y = max(y, visual_end, top + 280)
     y = label(p, '구현·검증 결과', M, y + 21)
-    for check in (project['checks'][:2] if project.get('modules') else project['checks']):
+    for check in (project['checks'][:2] if project.get('modules') or project.get('engineering') else project['checks']):
         y = text(p, check['title'], M, y + 8, size=9, color=BLUE, leading=14)
         y = text(p, check['description'], M, y + 3, size=8.8, color=SLATE, leading=14.5)
     if project.get('scope'):
@@ -173,6 +173,31 @@ for i, project in enumerate(data['featured'], 1):
         y = link(p, '제품 전체 사례  /  marko-pro.vercel.app/work/timefit-web', 'https://marko-pro.vercel.app/work/timefit-web', M, max_end + 17)
         if y > H - 48:
             raise SystemExit(f'Product capabilities overflow page: {y}')
+    if project.get('engineering'):
+        details = project['engineering']
+        p = page()
+        y = label(p, 'TIMEFIT AX / FULL-STACK ENGINEERING', M, 40)
+        y = text(p, '앱·GPT SDK·자체 서버 구축·통신 개발', M, y + 14, size=20, leading=30)
+        y = text(p, details['intro'], M, y + 10, size=9.2, color=SLATE, leading=15)
+        y = text(p, 'Flutter 앱 → Python AX 서버 → GPT/Codex SDK → 앱 응답·저장·복원', M, y + 14, size=8.5, color=BLUE, leading=14)
+        y += 20
+        gap = 20
+        col_width = (CW - gap) / 2
+        for start in range(0, len(details['areas']), 2):
+            row_end = y
+            for column, area in enumerate(details['areas'][start:start + 2]):
+                x = M + column * (col_width + gap)
+                p.draw_line((x, y), (x + col_width, y), color=LINE, width=0.6)
+                sy = text(p, f'{start+column+1:02d}  ' + area['name'], x, y + 9, col_width, 10, BLUE, 15)
+                sy = text(p, area['description'], x, sy + 5, col_width, 8.3, SLATE, 13)
+                for item in area['items']:
+                    sy = text(p, '· ' + item, x, sy + 4, col_width, 8, SLATE, 12.5)
+                row_end = max(row_end, sy)
+            y = row_end + 19
+        y = text(p, '직접 구축한 서버의 기동·상태·WebSocket 응답·컨테이너 재시작을 점검하고, 별도의 앱 통합 검증에서 실제 모델 응답과 추가 호출 없는 대화 복원을 대조했습니다.', M, y + 2, size=8.3, color=SLATE, leading=13)
+        y = link(p, 'AX 전체 사례  /  marko-pro.vercel.app/work/timefit-ax', 'https://marko-pro.vercel.app/work/timefit-ax', M, y + 12)
+        if y > H - 48:
+            raise SystemExit(f'AX engineering content overflows page: {y}')
 
 for i, p in enumerate(document):
     rule(p, H - 35)

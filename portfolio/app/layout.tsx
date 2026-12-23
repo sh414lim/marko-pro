@@ -4,9 +4,9 @@ import './site.css';
 
 export const metadata: Metadata = {
   title: { default: '임성환 | 풀스택·AX 개발자', template: '%s | 임성환' },
-  description: '제품 기획·설계부터 웹·모바일·서버 구현, 통합 검증, 운영 배포까지 맡는 풀스택·AX 개발자 임성환의 포트폴리오와 이력서.',
+  description: '웹·모바일·Python AX 서버와 GPT/Codex SDK·통신을 개발하고 자체 서버 구축·실행·검증·배포까지 맡는 풀스택·AX 개발자 임성환의 포트폴리오와 이력서.',
   metadataBase: new URL('https://marko-pro.vercel.app'),
-  openGraph: { type: 'website', locale: 'ko_KR', siteName: '임성환 · 풀스택·AX 개발자', title: '임성환 | 풀스택·AX 개발자', description: '운영 업무를 웹·모바일·AI 기능으로 구현합니다. TimeFit AX·운영 SaaS·Flutter 앱 개발 포트폴리오.' },
+  openGraph: { type: 'website', locale: 'ko_KR', siteName: '임성환 · 풀스택·AX 개발자', title: '임성환 | 풀스택·AX 개발자', description: '앱·GPT SDK·Python AX 서버·통신과 자체 서버 구축·실행을 직접 담당한 AX 풀스택 개발 포트폴리오.' },
 };
 
 export default function RootLayout({
