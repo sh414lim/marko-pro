@@ -117,7 +117,7 @@ for i, project in enumerate(data['featured'], 1):
     y = text(p, project['problem'] + '\n' + project['role'], M, y + 6, left_width, 9.2, SLATE, 15.3)
     y = label(p, '설계와 구현', M, y + 18)
     y = text(p, project['architecture'], M, y + 6, left_width, 9.2, SLATE, 15.3)
-    for decision in project.get('decisions', [])[:2]:
+    for decision in ([] if project.get('modules') else project.get('decisions', [])[:2]):
         y = text(p, decision['title'], M, y + 12, left_width, 9, BLUE, 14)
         y = text(p, decision['description'], M, y + 4, left_width, 8.7, SLATE, 14.5)
     visual_end = top
@@ -136,7 +136,7 @@ for i, project in enumerate(data['featured'], 1):
     visual_end = text(p, '\n'.join(project['tech']), right_x, visual_end + 6, right_width, 7.5, SLATE, 13)
     y = max(y, visual_end, top + 280)
     y = label(p, '구현·검증 결과', M, y + 21)
-    for check in project['checks']:
+    for check in (project['checks'][:2] if project.get('modules') else project['checks']):
         y = text(p, check['title'], M, y + 8, size=9, color=BLUE, leading=14)
         y = text(p, check['description'], M, y + 3, size=8.8, color=SLATE, leading=14.5)
     if project.get('scope'):
@@ -144,6 +144,35 @@ for i, project in enumerate(data['featured'], 1):
     y = link(p, '웹 상세 사례 보기  /  marko-pro.vercel.app/work/' + project['id'], 'https://marko-pro.vercel.app/work/' + project['id'], M, y + 15)
     if y > H - 48:
         raise SystemExit(f'Project {project["id"]} overflows page: {y}')
+    if project.get('modules'):
+        p = page()
+        y = label(p, 'TIMEFIT / PRODUCT OWNERSHIP & CAPABILITIES', M, 40)
+        y = text(p, '현장 답사부터 전체 기능 개발까지', M, y + 14, size=22, leading=32)
+        stage_top = y + 15
+        gap = 16
+        col_width = (CW - gap * 2) / 3
+        stage_bottom = stage_top
+        for n, stage in enumerate(project['lifecycle']):
+            x = M + (n % 3) * (col_width + gap)
+            sy = stage_top + (n // 3) * 82
+            sy = label(p, f'{n+1:02d}  ' + stage['title'], x, sy, col_width)
+            sy = text(p, stage['description'], x, sy + 5, col_width, 7.7, SLATE, 12.3)
+            stage_bottom = max(stage_bottom, sy)
+        y = label(p, '전체 제품 기능', M, max(stage_top + 165, stage_bottom) + 18)
+        modules_top = y + 12
+        gap = 18
+        col_width = (CW - gap) / 2
+        max_end = modules_top
+        for n, module in enumerate(project['modules']):
+            x = M + (n % 2) * (col_width + gap)
+            sy = modules_top + (n // 2) * 72
+            p.draw_line((x, sy), (x + col_width, sy), color=LINE, width=0.6)
+            sy = text(p, f'{n+1:02d}  ' + module['name'], x, sy + 8, col_width, 9.1, BLUE, 14)
+            sy = text(p, ' · '.join(module['items']), x, sy + 4, col_width, 7.9, SLATE, 12.3)
+            max_end = max(max_end, sy)
+        y = link(p, '제품 전체 사례  /  marko-pro.vercel.app/work/timefit-web', 'https://marko-pro.vercel.app/work/timefit-web', M, max_end + 17)
+        if y > H - 48:
+            raise SystemExit(f'Product capabilities overflow page: {y}')
 
 for i, p in enumerate(document):
     rule(p, H - 35)

@@ -9,7 +9,7 @@ export const profile: Profile = {
   email: 'sh414lim@gmail.com',
   phone: '010-9915-4724',
   intro:
-    '2021년부터 운영 업무를 웹·모바일 제품으로 구현해 왔습니다. React·Next.js와 Flutter로 화면을 개발하고 Python·Node.js, 데이터베이스와 외부 API를 연결합니다. 최근에는 TimeFit AX의 모델 응답·대화 복원을 검증하고 TimeFit 웹의 급여 저장 오류를 수정해 운영에 반영했습니다.',
+    '2021년부터 운영 업무를 웹·모바일 제품으로 구현해 왔습니다. React·Next.js와 Flutter로 화면을 개발하고 Python·Node.js, 데이터베이스와 외부 API를 연결합니다. TimeFit은 현장 답사·제품 기획·설계부터 근태·급여·매출·지출·원가·재고 기능 개발과 검증·배포까지 맡았으며, AX 연동과 운영 피드백을 함께 반영했습니다.',
   careers: [
     {
       company: '주식회사 레오핏테크',

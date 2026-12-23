@@ -37,6 +37,8 @@ export default async function ProjectPage({ params }: Params) {
           <div><dt>담당한 일</dt><dd>{project.role}</dd></div>
           <div><dt>핵심 결과</dt><dd>{project.outcome}</dd></div>
         </dl>
+        {project.lifecycle && <section className="product-lifecycle" aria-labelledby="lifecycle-heading"><p className="eyebrow">END-TO-END OWNERSHIP</p><h2 id="lifecycle-heading">현장 답사부터 제품 운영까지.</h2><ol>{project.lifecycle.map(({ title, description }, i) => <li key={title}><span>{String(i + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{description}</p></li>)}</ol></section>}
+        {project.modules && <section className="product-modules" aria-labelledby="modules-heading"><p className="eyebrow">PRODUCT CAPABILITIES</p><h2 id="modules-heading">TimeFit 전체 기능</h2><p className="product-section-intro">근태·인사에서 정산·매출·메뉴 원가·재고까지, 매장 업무의 데이터를 연결했습니다.</p><div>{project.modules.map(({ name, description, items }, i) => <article key={name}><span>{String(i + 1).padStart(2, '0')}</span><h3>{name}</h3><p>{description}</p><ul>{items.map(item => <li key={item}>{item}</li>)}</ul></article>)}</div></section>}
         <CaseVisual project={project} detail />
         <div className="case-body">
           <div className="case-copy">

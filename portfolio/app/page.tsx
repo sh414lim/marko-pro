@@ -24,7 +24,7 @@ export default function Home() {
           <div className="proof-heading"><p className="eyebrow">FROM BUILD TO PROOF</p><span>01 — 03</span></div>
           <h2 id="proof-heading">구현한 뒤,<br />동작으로 확인합니다.</h2>
           <Link className="proof-item" href="/work/timefit-ax"><span className="proof-number">01</span><div><strong>모델 응답부터 대화 복원까지</strong><p>TimeFit AX · Flutter + Python</p></div><span aria-hidden="true">↗</span></Link>
-          <Link className="proof-item" href="/work/timefit-web"><span className="proof-number">02</span><div><strong>운영 중인 급여 저장 오류 해결</strong><p>TimeFit 웹 · 회귀 검증 후 운영 반영</p></div><span aria-hidden="true">↗</span></Link>
+          <Link className="proof-item" href="/work/timefit-web"><span className="proof-number">02</span><div><strong>현장에서 시작한 매장 운영 SaaS</strong><p>TimeFit · 기획·설계·전체 기능 개발</p></div><span aria-hidden="true">↗</span></Link>
           <Link className="proof-item" href="/work/devgym"><span className="proof-number">03</span><div><strong>현장에서 사용하는 웹과 앱</strong><p>DevGym Manager · Google Play 공개</p></div><span aria-hidden="true">↗</span></Link>
           <p className="proof-footer">제품 기획 / 웹·모바일 / AI 연동 / 운영 개선</p>
         </aside>

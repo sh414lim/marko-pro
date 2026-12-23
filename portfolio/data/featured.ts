@@ -17,11 +17,13 @@ export interface ProjectCase {
   category?: 'AI·자동화' | '웹·SaaS' | '모바일' | '연동·결제';
   visualCaption?: string;
   code?: { href: string; label: string };
+  lifecycle?: { title: string; description: string }[];
+  modules?: { name: string; description: string; items: string[] }[];
   image?: { src: string; width: number; height: number; alt: string; caption: string };
   link?: { href: string; label: string };
 }
 
-export const featured: ProjectCase[] = [
+const caseDetails: ProjectCase[] = [
   {
     id: 'timefit-ax',
     name: 'TimeFit AX',
@@ -51,26 +53,53 @@ export const featured: ProjectCase[] = [
   },
   {
     id: 'timefit-web',
-    name: 'TimeFit 웹 SaaS',
+    name: 'TimeFit SaaS',
     company: '레오핏테크',
-    subtitle: '기존 권한 모델 안에서 급여 초안 저장 복구',
-    kind: '웹 운영 반영',
+    subtitle: '현장 답사에서 시작한 매장 운영 통합 SaaS',
+    kind: '기획·설계·풀스택 개발',
     category: '웹·SaaS',
-    summary: '급여 초안 저장 시 발생한 403 오류를 복구하고, 기존 권한과 급여 정책을 유지한 채 운영에 반영했습니다.',
-    problem: '급여 초안 저장 시 403 오류가 발생했습니다. 저장 기능을 복구하면서 기존 급여 정책과 DB 접근 권한을 유지해야 했습니다.',
-    role: '저장 요청을 추적하고, 기존 저장 함수를 재사용하는 범위로 수정한 뒤 회귀 테스트와 웹 운영 반영을 확인했습니다.',
-    outcome: '급여 저장 403 해결 · 전체 테스트 375개 통과',
-    flow: ['급여 초안 저장 요청', '기존 권한 정책', '기존 저장 함수'],
-    architecture: '급여 초안 저장 요청을 기존 저장 함수에 연결했습니다. 화면 동작과 데이터 접근 정책의 경계를 그대로 두고 저장 경로를 수정했습니다.',
-    tech: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL'],
-    checks: [{ title: '전체 테스트 375개 통과', description: '2026.12.17 검증 기록 기준, 신규 저장 회귀 테스트 6개가 전체 테스트에 포함됩니다. 수정본의 웹 운영 반영을 확인했습니다.' }],
-    decisions: [
-      { title: '기존 권한을 검사하는 RPC 재사용', description: '테이블 직접 쓰기 경로를 사업장 권한과 마감 상태를 확인하는 기존 저장 함수로 연결했습니다.' },
-      { title: '급여 계산과 화면 흐름 유지', description: '운영 정책을 유지하면서 저장 오류에 수정 범위를 한정했습니다.' },
-      { title: '재시도·오래된 초안 검증', description: '같은 요청 ID를 재사용하고 이전 초안이 최신 내용을 덮어쓰지 않는지 확인했습니다.' },
+    summary: '현장 답사와 운영 요구 파악에서 출발해 근태·인사·급여·매출·지출·메뉴 원가·재고를 연결한 매장 운영 SaaS입니다. 제품 기획, UX·데이터·권한·API 설계, 전체 기능 구현과 검증·배포·운영 개선을 맡았습니다.',
+    problem: '직원 일정·실제 근무·급여, POS 매출과 영수증·재료 원가가 따로 관리되어 업무를 반복 입력하고 대조해야 했습니다. 매장의 정책과 역할에 맞게 이 데이터를 하나의 운영 흐름으로 연결해야 했습니다.',
+    role: '현장 답사·요구사항 정의부터 기능 기획, 화면·데이터·권한·API 설계, 관리자·직원·태블릿 기능 개발, 테스트·배포와 운영 피드백 반영까지 전 과정을 담당했습니다.',
+    outcome: '현장 답사 → 기획·설계 → 운영 SaaS 개발',
+    flow: ['관리자 · 직원 · 매장 태블릿', '근태·급여·매출·원가 업무', 'Supabase · POS · AX 연계'],
+    architecture: 'React·Next.js 기반 관리자 웹·직원 화면·공용 태블릿을 서버 API와 연결하고 Supabase Auth·PostgreSQL·RLS·RPC·Storage로 사업장별 데이터를 관리합니다. 출퇴근·스케줄을 급여에, POS 매출·확정 지출·인건비를 운영손익에, 영수증·매입가·레시피·판매 정보를 메뉴 원가와 재고 업무에 연결했습니다.',
+    tech: ['React', 'Next.js', 'JavaScript·TypeScript', 'Node.js', 'Supabase', 'PostgreSQL', 'RLS·RPC', 'AX·OCR', 'POS 연동', 'Vercel'],
+    lifecycle: [
+      { title: '현장 답사·업무 파악', description: '매장 현장의 근무·교대·정산 흐름과 사용자별 작업을 파악하고 제품이 해결할 문제를 정리했습니다.' },
+      { title: '제품 기획·요구사항 정의', description: '관리자·부관리자·직원·태블릿의 사용 흐름과 기능 우선순위, 사업장별 운영 정책을 정의했습니다.' },
+      { title: 'UX·아키텍처·DB 설계', description: '정보 구조와 화면, 조직·직원·근태·급여·재무·원가 데이터 모델, 권한과 API 경계를 설계했습니다.' },
+      { title: '웹·업무 기능 구현', description: '근태·스케줄·휴가·급여부터 POS 매출·지출증빙·결산·메뉴 원가·재고까지 구현했습니다.' },
+      { title: '역할별·현장 흐름 검증', description: '직원 등록부터 일정·출퇴근·승인·정산까지 관리자·직원·태블릿 시나리오와 데이터 정합성을 검증했습니다.' },
+      { title: '배포·운영 피드백 반영', description: '운영 배포 후 사업장 정책·화면 사용성·오류 피드백을 반영하고 계산·저장·권한 경로를 지속 개선했습니다.' },
     ],
-    scope: '급여 초안 저장 오류의 수정·운영 반영 사례입니다. 테스트 수는 해당 시점의 회귀 검증 결과입니다.',
-    visualCaption: '급여 초안 저장 경로 · 설계 설명도',
+    modules: [
+      { name: '사업장·직원·권한', description: '사업장 문맥과 직원·관리자의 역할을 연결하는 인사·운영 기반.', items: ['사업장 생성·초대·직원 등록·상세', '부서·파트·고용·급여 기준 관리', '총관리자·부관리자·직원 권한 분리'] },
+      { name: '출퇴근·공용 태블릿', description: '실제 현장에서 기록한 출퇴근을 관리자 근태와 연결.', items: ['QR·매장 태블릿 출퇴근 흐름', '실제 근무·휴게시간·누락·정정', '중복 기록 방지·수정 이력'] },
+      { name: '스케줄·교대 운영', description: '직원·파트·날짜별 근무 편성과 개인 일정 확인.', items: ['일간·주간·월간 스케줄', '복수 직원·날짜 일괄 등록·수정', '근무 형태·휴무·파트별 구분'] },
+      { name: '휴가·연차', description: '신청과 승인을 스케줄·잔여일·운영 정책에 연결.', items: ['휴가·반차 신청·승인·반려', '연차 발생·사용·잔여 이력', '정기휴일·공휴일·대체휴무 정책'] },
+      { name: '급여·명세서', description: '근태와 계약·사업장 정책을 바탕으로 정산 업무 구성.', items: ['시급·월급 등 급여 기준·근무 집계', '휴게·반올림·수당·공제·검토·확정', '급여대장·Excel·PDF 명세서·발급 이력'] },
+      { name: 'POS 매출·메뉴 분석', description: '현장 매출을 기간·메뉴·사업장 단위로 분석.', items: ['Toss Place 매출 수집·조회', '기간별 매출·메뉴별 판매 비교', '완료 주문 단가·판매량·집계 시점 관리'] },
+      { name: '영수증·AX 추출', description: '사진·파일에서 추출한 정보를 검토 가능한 업무 데이터로 전환.', items: ['영수증 업로드·원본 보관·AX 분석', '금액·날짜·품목 등 구조화·검증', '추출 결과 검토·확정·재처리·이력'] },
+      { name: '지출·카드 대조', description: '지출 원장과 증빙·거래 후보를 함께 검토하는 업무.', items: ['지출 등록·분류·검색·내보내기', '카드 연결·동기화 어댑터·영수증 대조', '미증빙·미매칭·중복 확인·직원 제출'] },
+      { name: '운영손익·결산', description: '매출·확정 지출·인건비를 같은 기준으로 집계.', items: ['일·주·월·연간 운영손익', '결산 스냅샷·마감·재오픈·감사 이력', 'CSV·인쇄·PDF 보고 흐름'] },
+      { name: '메뉴·레시피·원가', description: '한끼의 개발 기능을 TimeFit 원가 업무로 통합.', items: ['메뉴·카테고리·레시피·재료 등록', '매입 단가·단위·수율 기반 원가 계산', '현장 매출액 기반 메뉴 단가·원가율 계산'] },
+      { name: '매입·입고·재고', description: '원재료·발주처와 실제 입고·사용 이력을 연결.', items: ['재료·프렙·포장재·위치·발주처 관리', '매입 초안·입고·단가·가격 이력', '실사·조정·사용·폐기·이동·생산 원장'] },
+      { name: '대시보드·운영 설정', description: '오늘 처리할 일과 매장별 정책·협업을 한 곳에 구성.', items: ['근태·승인 대기·매출·운영 요약', '운영 피드백·리뷰·컴플레인 업무', '근무·급여·휴가·권한·알림 설정'] },
+    ],
+    checks: [
+      { title: '전체 업무 시나리오와 역할별 검증', description: '관리자·직원·매장 태블릿을 기준으로 직원 등록 → 근무 편성 → 출퇴근·휴가 → 급여·운영 조회 흐름과 사업장 데이터 격리를 검증했습니다.' },
+      { title: '원가·매출 데이터 연결', description: '메뉴·재료·레시피 관리, 실제 완료 주문의 단가·판매량과 재료 소진·원가 계산을 연결하고 데이터 누락·단위·수율·가격 이력 경계를 다뤘습니다.' },
+      { title: '운영 개선 사례: 급여 초안 저장 복구', description: '급여 저장 403 오류를 기존 권한 검증 RPC로 수정했습니다. 2026.12.17 기록 기준 신규 저장 회귀 6개를 포함한 375개 테스트 통과와 운영 반영을 확인했습니다.' },
+    ],
+    decisions: [
+      { title: '현장 업무와 역할을 기준으로 화면 설계', description: '매장 관리자·부관리자·직원·공용 태블릿의 사용 맥락을 나누고, 자주 쓰는 일정·출퇴근·승인·정산 흐름을 중심으로 구성했습니다.' },
+      { title: '사업장별 데이터·권한 경계', description: '조직·직원·근태·급여·재무·원가 데이터를 사업장으로 연결하고 RLS·서버 API·RPC에서 접근 범위와 변경 조건을 확인하도록 설계했습니다.' },
+      { title: '운영 정책을 데이터와 설정으로 관리', description: '근무 형태·휴게·반올림·휴가·급여 기준을 사업장별 설정으로 다뤄 현장 정책 변경과 과거 기록의 관계를 분리했습니다.' },
+      { title: '한끼 기능의 TimeFit 통합', description: '영수증 AX 추출·메뉴 레시피·원가·매출 기반 메뉴 단가 계산을 기존 사업장·증빙·매입·재고 문맥으로 연결했습니다.' },
+    ],
+    scope: '제품 전체의 기획·설계·구현과 운영 개선 사례입니다. 카드사 인증·발주처 자동 수집·자동 POS 재고 차감은 외부 제공자와 사업장별 활성화 조건을 구분하며, 구현된 연동 구조를 모든 사업장의 자동 운영으로 확대해 표현하지 않습니다.',
+    visualCaption: 'TimeFit 전체 제품 · 사용자와 데이터 연결 구조',
     code: { href: 'https://github.com/sh414lim/time-fit', label: '웹 소스 보기' },
     link: { href: 'https://timefit-omega.vercel.app/', label: 'TimeFit 운영 웹 · 로그인 필요' },
   },
@@ -98,25 +127,32 @@ export const featured: ProjectCase[] = [
     link: { href: 'https://play.google.com/store/apps/details?hl=ko&id=com.leofitTech.devmanager.admin.dev_manager', label: 'DevGym Manager · Google Play' },
   },
   {
-    id: 'hankki', name: '한끼', company: '프로젝트', category: 'AI·자동화',
-    subtitle: '문서 검색과 도구 호출을 연결한 요리 Q&A', kind: '로컬 RAG MVP',
-    summary: '요리·레시피·식재료 질문을 다루는 문서 검색형 에이전트입니다. 세션 저장, 임베딩 검색, 도구 호출 루프와 대화 복구 구조를 구성한 로컬 MVP입니다.',
-    problem: '필요한 문서를 검색하고 대화 문맥을 이어가면서 모델 연결 실패와 반복되는 도구 호출을 다룰 수 있는 구조가 필요했습니다.',
-    role: 'FastAPI·SQLite 웹 채팅과 세션, 문서 검색 및 도구 호출·복구 흐름을 구현한 프로젝트입니다.',
-    outcome: '문서 검색 · 도구 호출 루프 · 대화 저장',
-    flow: ['문서 분할 · 임베딩', 'search_knowledge 도구', '응답 · SQLite 대화 저장'],
-    architecture: '문서를 분할·임베딩해 SQLite에 저장하고 코사인 유사도로 상위 문서를 검색합니다. Responses API의 도구 호출을 반복 상한 안에서 처리하고, 대화 연결 실패 시 저장된 최근 메시지로 문맥을 재구성합니다.',
-    tech: ['Python', 'FastAPI', 'SQLite', 'Responses API', 'RAG', 'Tool Calling', 'Docker'],
+    id: 'hankki', name: '한끼 → TimeFit', company: 'TimeFit 통합 기능', category: 'AI·자동화',
+    subtitle: '영수증 AX 추출부터 메뉴 원가·단가 계산까지', kind: 'TimeFit 원가 기능으로 통합',
+    summary: '영수증 업로드·AX 추출, 메뉴·레시피 등록, 원가 계산과 현장 매출액 기반 메뉴 단가 계산 기능을 개발했습니다. 한끼에서 만든 이 기능을 TimeFit의 원가·메뉴·재고 업무 흐름으로 통합했습니다.',
+    problem: '영수증의 매입 정보, 메뉴별 레시피와 현장 매출이 분리되어 있으면 메뉴 원가와 단가를 계산할 때 자료를 반복 입력·대조해야 했습니다.',
+    role: '영수증 업로드·AX 기반 정보 추출, 메뉴·레시피 관리, 원가·매출액 기반 메뉴 단가 계산을 개발하고 TimeFit으로 통합했습니다.',
+    outcome: '영수증·레시피·원가·메뉴 단가 → TimeFit 통합',
+    flow: ['영수증 업로드 · AX 추출', '메뉴·레시피 · 원가 계산', '현장 매출 · 메뉴 단가'],
+    architecture: '업로드한 영수증에서 AX로 매입 정보를 추출하고 검토한 재료·단가를 메뉴 레시피와 연결합니다. 재료 사용량·단위·수율로 메뉴 원가를 계산하고 현장 매출액·판매 정보를 기준으로 메뉴 단가와 원가율을 산출합니다. 이후 기존 TimeFit의 사업장·지출증빙·매입·원가·재고 구조로 통합했습니다.',
+    tech: ['AX 영수증 추출', 'OCR', '메뉴·레시피', '원가 계산', '매출 데이터', 'React', 'Supabase·PostgreSQL'],
     decisions: [
-      { title: '검색을 모델의 도구로 연결', description: 'search_knowledge 함수 호출을 처리하는 루프와 최대 반복 횟수를 구성했습니다.' },
-      { title: '세션별 요청 순서와 수명 관리', description: '세션별 요청 직렬화와 TTL 기반 비활성 세션 정리를 구현했습니다.' },
-      { title: '저장된 대화로 연결 실패 복구', description: 'previous_response_id 연결이 실패하면 최근 저장 메시지로 문맥을 재구성하도록 설계했습니다.' },
+      { title: '영수증 추출을 실제 매입 데이터로 연결', description: '영수증 업로드와 AX 추출, 결과 검토·확정을 분리해 재료·단가의 근거를 관리했습니다.' },
+      { title: '레시피를 기준으로 메뉴 원가 계산', description: '재료별 사용량·단위·매입가·수율을 메뉴 레시피에 연결하고 원가와 원가율을 계산했습니다.' },
+      { title: '현장 매출액 기반 메뉴 단가 계산', description: '현장 매출액과 메뉴별 판매 정보를 연결해 메뉴 단가와 원가를 같은 업무 화면에서 비교·계산할 수 있게 구성했습니다.' },
+      { title: 'TimeFit의 운영 데이터로 통합', description: '독립적으로 개발한 영수증·레시피·원가 기능을 기존 사업장 권한·증빙·매입·재고 문맥으로 연결했습니다.' },
     ],
-    checks: [{ title: '모의 API 기반 테스트 6개 기록', description: '개발 현황 문서 기준 세션·오류·다중 턴·검색·도구 루프를 모의 Responses·임베딩 API로 검증했습니다.' }],
-    scope: '로컬 MVP 구현 문서 기준입니다. 실제 OpenAI API 호출, 검색 품질의 정량 평가와 고객 환경 운영은 검증 전입니다.',
-    visualCaption: '지식 검색과 대화 저장 · 구현 구조도',
+    checks: [
+      { title: '업로드 → 추출 → 레시피 → 계산', description: '영수증 AX 추출과 메뉴·레시피 등록, 원가·현장 매출 기반 단가 계산까지 연결한 개발 범위입니다.' },
+      { title: 'TimeFit 원가·재고 기능으로 통합', description: '기존 영수증 분석 경로와 메뉴·재료 카탈로그, 매입가·가격 이력, 실제 판매 정보와 연결했습니다.' },
+    ],
+    scope: '한끼에서 개발한 영수증·레시피·원가·메뉴 단가 기능은 TimeFit의 원가·재고 업무 흐름에 통합해 관리합니다.',
+    visualCaption: '한끼에서 TimeFit으로 · 영수증·레시피·매출 데이터 통합',
+    link: { href: 'https://timefit-omega.vercel.app/costing', label: 'TimeFit 원가·재고 · 로그인 필요' },
   },
 ];
+
+export const featured = ['timefit-web', 'timefit-ax', 'devgym', 'hankki'].map((id) => caseDetails.find((project) => project.id === id)!);
 
 export const resumePdf = '/resume/sung-hwan-lim.pdf';
 export const githubProfile = 'https://github.com/sh414lim';
@@ -136,7 +172,7 @@ export const experience: Employment[] = [
     focus: '근태·체육관 운영 SaaS의 웹과 앱, 대화형 AX 기능을 설계하고 개발합니다.',
     work: [
       { name: 'TimeFit AX', projectId: 'timefit-ax', description: 'Flutter 앱과 Python AX 서버 연동을 개발하고 실제 모델 응답과 앱 재실행 후 대화 복원을 검증했습니다.' },
-      { name: 'TimeFit 웹 SaaS', projectId: 'timefit-web', description: '급여 초안 저장 403 오류를 해결하고 전체 테스트 375개 통과와 운영 반영을 확인했습니다.' },
+      { name: 'TimeFit SaaS', projectId: 'timefit-web', description: '현장 답사·기획·설계부터 근태·급여·매출·지출·원가·재고 기능 구현, 검증·배포·운영 개선을 담당했습니다.' },
       { name: 'DevGym Manager', projectId: 'devgym', description: '관리자 웹과 Flutter 앱의 회원·출석 기능을 개발하고 인증·알림을 연동했습니다.' },
       { name: 'Bro · PlayPlanet', projectId: 'playplanet', description: '체육관 탐색·상담과 상점 앱의 PASS 인증·QR/NFC 결제·WebView 연동을 개발했습니다.' },
     ],
@@ -165,7 +201,7 @@ export const skillGroups = [
   { label: '웹', items: 'React · Next.js · TypeScript · Vue · Redux', projectId: 'timefit-web', evidence: '운영 SaaS·관리자 웹·기존 서비스 개선' },
   { label: '모바일', items: 'Flutter · Dart · Bloc · Provider · WebView', projectId: 'playplanet', evidence: '관리자 앱·인증·결제·웹 연동' },
   { label: '서버·데이터', items: 'Python · FastAPI · Node.js · Supabase/PostgreSQL · SQLite · MySQL · Spring Boot · MyBatis', projectId: 'hankki', evidence: '모델 서버·API·저장·권한 경로' },
-  { label: 'AI·외부 연동', items: 'GPT · Codex SDK · RAG · Tool Calling · Vision OCR · TTS', projectId: 'aboutkorea', evidence: '대화·검색·번역·음성·OCR' },
+  { label: 'AI·외부 연동', items: 'GPT · Codex SDK · AX 영수증 추출 · Vision OCR · TTS', projectId: 'aboutkorea', evidence: '대화·번역·음성·영수증 구조화·원가' },
   { label: '배포·검증', items: 'Git · CI · Vercel · Docker · 회귀 테스트', projectId: 'timefit-web', evidence: '운영 수정·앱/서버 통합 검증' },
 ];
 
