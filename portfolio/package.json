@@ -5,8 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "resume": "node --experimental-strip-types render-resume.mjs"
   },
+  "engines": { "node": "22.x" },
   "dependencies": {
     "clsx": "^2.1.1",
     "framer-motion": "^12.35.2",

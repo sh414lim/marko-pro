@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { experience, resumePdf, skillGroups } from '@/data/featured';
+import { experience, resumePdf, education } from '@/data/featured';
+import { profile } from '@/data/profile';
 
 export default function Resume() {
   return (
     <section className="site-width section-space" id="about" aria-labelledby="resume-heading">
       <header className="section-heading">
-        <h2 id="resume-heading">회사 경력</h2>
+        <div><p className="eyebrow">EXPERIENCE</p><h2 id="resume-heading">쌓아온 경험과 담당한 일.</h2></div>
         <a className="button button-outline" href={resumePdf} download>이력서 PDF <span aria-hidden="true">↓</span></a>
       </header>
       <div className="resume-grid">
@@ -32,11 +33,11 @@ export default function Resume() {
             </li>
           ))}
         </ol>
-        <aside className="resume-aside" id="skills" aria-labelledby="skills-heading">
-          <h3 id="skills-heading">핵심 기술</h3>
-          <dl>{skillGroups.map(({ label, items }) => (
-            <div key={label}><dt>{label}</dt><dd>{items}</dd></div>
-          ))}</dl>
+        <aside className="resume-aside" aria-labelledby="profile-heading">
+          <p className="eyebrow">PROFILE</p><h3 id="profile-heading">{profile.name}<span>{profile.nameEn}</span></h3>
+          <p className="aside-intro">{profile.intro}</p>
+          <dl><div><dt>지금 하고 있는 일</dt><dd>레오핏테크<br />풀스택·AX 개발자</dd></div><div><dt>학력</dt><dd>{education.school}<br />{education.major}<small>{education.period}</small></dd></div></dl>
+          <a className="aside-contact" href={`mailto:${profile.email}`}>이메일로 연락하기 <span aria-hidden="true">↗</span></a>
         </aside>
       </div>
     </section>
